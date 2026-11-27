@@ -1,0 +1,79 @@
+:root {
+    --page-padding: clamp(16px, 6vw, 100px);
+    --background: #f9f9fb;
+    --surface: #fff;
+    --border: #b4b4b4;
+    --accent: blue;
+    --radius: 8px;
+    --grid-gap: 16px;
+}
+
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--background);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 16px;
+}
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px var(--page-padding) 10px;
+    border-bottom: 1px solid var(--border);
+}
+.brand { font-size: 1.25rem; }
+.site-nav { display: flex; gap: 12px; }
+.site-nav img { width: 26px; height: 26px; object-fit: contain; }
+.catalog { flex: 1; width: 100%; padding: 0 var(--page-padding) 40px; }
+.catalog-title { font-size: 2rem; margin: 12px 0; }
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 12px;
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+.filter-field { display: flex; flex: 1 1 130px; flex-direction: column; gap: 5px; min-width: 0; font-size: 14px; }
+.filters input, .filters select, .reset-button {
+    width: 100%; min-width: 0; padding: 9px; font-size: 14px;
+    border: 1px solid var(--border); border-radius: 5px; background: var(--surface);
+}
+.reset-button { width: auto; background: var(--accent); color: white; border-color: var(--accent); }
+.filter-status { font-size: 14px; margin: 12px 0; }
+.book-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--grid-gap); }
+.book-card {
+    min-width: 0;
+    min-height: clamp(270px, 24.3vw, 400px);
+    padding: 12px 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+.book-cover { width: 100%; height: clamp(125px, 13.5vw, 225px); object-fit: contain; border-radius: 5%; }
+.book-title { font-size: 1.1rem; margin: 0; }
+.book-author, .book-price { margin: 0; font-size: 1.1rem; }
+.book-category { background: lightblue; color: var(--accent); border-radius: 4px; padding: 2px 6px; font-size: 1rem; }
+.book-price { margin-top: auto; }
+.cart-button { background: var(--accent); color: white; border: none; border-radius: 5px; width: min(100%, 150px); padding: 5px; font-size: 1rem; }
+.cart-button:hover, .reset-button:hover { box-shadow: 0 0 6px rgba(0,0,255,.5); }
+.cart-button:active, .reset-button:active { box-shadow: 0 0 9px rgba(0,0,255,.8); }
+.site-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 16px var(--page-padding); border-top: 1px solid var(--border); color: #555; font-size: 14px; }
+.site-footer p { margin: 0; }
+@media (max-width: 1000px) { .book-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .book-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 500px) { .book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
